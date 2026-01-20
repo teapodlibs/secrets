@@ -33,7 +33,7 @@ class Secrets
      */
     private static function getVault(): Vault
     {
-        $secrets = file_get_contents(dirname(__DIR__) . '/secrets/secrets.json');
+        $secrets = file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/secrets/secrets.json');
         $secrets = json_decode($secrets, true);
         return VaultFactory::create(['type' => 'memory', 'config' => ['secrets' => $secrets]]);
     }
